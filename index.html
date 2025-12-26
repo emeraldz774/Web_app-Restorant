@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LovelyBites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Lovely<span class="highlight">Bites</span></h1>
+            </div>
+            <div class="header-controls">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search for meals...">
+                </div>
+                <button id="cart-btn" class="cart-btn">
+                    <span class="cart-icon">🛒</span>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h2>Delicious Food, <br>Delivered To You</h2>
+            <p>Experience the best burgers and pizzas in town.</p>
+            <button class="hero-cta"
+                onclick="document.getElementById('menu-section').scrollIntoView({behavior: 'smooth'})">
+                Order Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul id="category-list" class="category-list">
+                <!-- Categories injected by JS -->
+                <li><button class="cat-btn active" data-category="all">All</button></li>
+                <li><button class="cat-btn" data-category="Burgers">Burgers</button></li>
+                <li><button class="cat-btn" data-category="Pizza">Pizza</button></li>
+                <li><button class="cat-btn" data-category="Salads">Salads</button></li>
+                <li><button class="cat-btn" data-category="Drinks">Drinks</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section id="menu-section" class="menu-grid">
+            <!-- Menu items injected by JS -->
+            <!-- Loading State -->
+            <div class="loading-spinner"></div>
+        </section>
+    </main>
+
+    <!-- About Section -->
+    <section class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="section-title">About LovelyBites</h2>
+            <p class="section-desc">
+                Welcome to LovelyBites, where passion meets the plate. We pride ourselves on serving the freshest
+                ingredients,
+                crafted into delicious burgers, authentic pizzas, and refreshing salads.
+                Whether you're craving a quick bite or a feast with friends, we deliver excellence right to your door.
+            </p>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title text-center">Find Us</h2>
+            <div class="map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5840.22326618987!2d-7.659556700340496!3d33.57062970446789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7d327ae1a83e5%3A0xd8df638b3a23d32c!2sSforza%20Visconti!5e0!3m2!1sen!2sma!4v1766330794626!5m2!1sen!2sma"
+                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div id="cart-overlay" class="cart-overlay hidden"></div>
+    <aside id="cart-drawer" class="cart-drawer closed">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button id="close-cart" class="close-btn">&times;</button>
+        </div>
+
+        <div class="cart-items-container" id="cart-items">
+            <!-- Cart items injected here -->
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">0.00 MAD</span>
+            </div>
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="cart-total">0.00 MAD</span>
+            </div>
+
+            <button id="checkout-btn" class="checkout-btn" disabled>
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delivery Details</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-group">
+                    <label>Order Type</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="orderType" value="Delivery" checked> Delivery</label>
+                        <label><input type="radio" name="orderType" value="Pickup"> Pickup</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="customer-name" placeholder="Your Name (Optional)">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="customer-phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group" id="address-group">
+                    <textarea id="customer-address" placeholder="Delivery Address" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                    <textarea id="order-notes" placeholder="Special Instructions (e.g., No onions)" rows="1"></textarea>
+                </div>
+                <button type="submit" class="checkout-btn" id="send-order-btn">
+                    Confirm & Send WhatsApp
+                    <span class="whatsapp-icon">📱</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
